@@ -923,7 +923,8 @@ interface DatabaseListenerCallbackData {
 }
 
 interface StorageSnapshot {
-    uri: string;
+    uri?: string | undefined;
+    link?: string | undefined;
     dest: string;
     operation: 'uploadFile' | 'deleteFile' | 'deleteFolder';
     auth?: JWTAuthData;
