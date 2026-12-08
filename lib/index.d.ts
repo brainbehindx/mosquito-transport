@@ -142,7 +142,7 @@ interface PureHttpRequest extends express.Request {
 interface StorageRulesSnapshot {
     headers?: IncomingHttpHeaders;
     auth?: JWTAuthData | undefined;
-    endpoint: 'serveFile' | '_uploadFile' | '_deleteFile' | '_deleteFolder';
+    endpoint: 'serve-file' | 'upload-file' | 'delete-file' | 'delete-folder';
     prescription: {
         path: string;
         createHash?: boolean;
@@ -200,7 +200,7 @@ interface DatabaseRulesBatchWritePrescription {
 interface DatabaseRulesSnapshot {
     headers: IncomingHttpHeaders;
     auth?: JWTAuthData | undefined;
-    endpoint: '_readDocument' | '_queryCollection' | '_writeDocument' | '_writeMapDocument' | '_documentCount' | '_listenCollection' | '_listenDocument' | '_connectionTask' | '_disconnectionTask' | '_cancelDisconnectWriteTask';
+    endpoint: 'read-document' | 'query-collection' | 'write-document' | 'write-map-document' | 'document-count' | 'listen-collection' | 'listen-document' | 'connection-task' | 'disconnection-task' | 'cancel-disconnect-write-task';
     prescription?: DatabaseRulesIOPrescription | DatabaseRulesBatchWritePrescription | DatabaseRulesOnConnectPrescription;
     dbInstance?: string | undefined;
     dbName?: string | undefined;
@@ -478,30 +478,34 @@ interface DDOS_Map {
     requests?: ApiDDOS | DDOS_Limiter;
 }
 
+type ValueOf<T> = T[keyof T];
+
 export interface InternalRoutes {
     auth: {
-        _customSignin: '_customSignin',
-        _customSignup: '_customSignup',
-        _refreshAuthToken: '_refreshAuthToken',
-        _googleSignin: '_googleSignin',
-        _signOut: '_signOut',
-        _listenUserVerification: '_listenUserVerification'
+        email_signin: 'email-signin',
+        email_signup: 'email-signup',
+        refresh_auth_token: 'refresh-token',
+        upgrade_auth_token: 'upgrade-token',
+        google_signin: 'google-signin',
+        apple_signin: 'apple-signin',
+        sign_out: 'sign-out',
+        listen_user_verification: 'listen-user-verification'
     },
     database: {
-        _readDocument: '_readDocument',
-        _writeDocument: '_writeDocument',
-        _queryCollection: '_queryCollection',
-        _writeMapDocument: '_writeMapDocument',
-        _documentCount: '_documentCount',
-        _listenCollection: '_listenCollection',
-        _listenDocument: '_listenDocument',
-        _startDisconnectWriteTask: '_startDisconnectWriteTask',
-        _cancelDisconnectWriteTask: '_cancelDisconnectWriteTask'
+        read_document: 'read-document',
+        write_document: 'write-document',
+        query_collection: 'query-collection',
+        write_map_document: 'write-map-document',
+        document_count: 'document-count',
+        listen_collection: 'listen-collection',
+        listen_document: 'listen-document',
+        start_disconnect_write_task: 'start-disconnect-write-task',
+        cancel_disconnect_write_task: 'cancel-disconnect-write-task'
     },
     storage: {
-        _uploadFile: '_uploadFile',
-        _deleteFile: '_deleteFile',
-        _deleteFolder: '_deleteFolder'
+        upload_file: 'upload-file',
+        delete_file: 'delete-file',
+        delete_folder: 'delete-folder'
     }
 }
 
@@ -605,9 +609,9 @@ interface MosquitoServerConfig {
      * by default all internal functionalities are enabled for remote client
      */
     internals?: {
-        auth: boolean | (keyof InternalRoutes['auth'])[];
-        database: boolean | (keyof InternalRoutes['database'])[];
-        storage: boolean | (keyof InternalRoutes['storage'])[];
+        auth: boolean | (ValueOf<InternalRoutes['auth']>)[];
+        database: boolean | (ValueOf<InternalRoutes['database']>)[];
+        storage: boolean | (ValueOf<InternalRoutes['storage']>)[];
     };
     /**
      * this should be a valid http or https link. it is used internally while signing jwt and for prefixing storage `downloadUrl` when uploading a file by frontend client
